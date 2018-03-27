@@ -14,9 +14,6 @@ apt autoremove
 apt install unzip git nginx php-fpm php-mysql mysql-server
 ```
 
-```bash 
-apt install unzip
-```
 - Activer et lancer les systemes
 ```bash
 systemctl enable mysql && systemctl start mysql
