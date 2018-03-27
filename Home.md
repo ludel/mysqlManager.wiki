@@ -1,4 +1,5 @@
 # Installation de mysql et phpmyadmin
+## Setup de phpMyadmin
 - Mise a jour du systeme
 
 ```bash 
@@ -22,7 +23,7 @@ systemctl enable php7.0-fpm && systemctl start php7.0-fpm
 ```
 
 - Réglage de phpMyAdmin
-<p>Il faut se rendre dans le dossier '/var/www/html' et supprimer les fichiers déjà présents </p>
+<p>Il faut se rendre dans le dossier `/var/www/html` et supprimer les fichiers déjà présents </p>
 
 ```bash
 cd /var/www/html 
@@ -61,13 +62,13 @@ rm -rf /etc/nginx/sites-enabled/default
 rm -rf /etc/nginx/sites-available/default
 ```
 
-<p>On creer un lien symbolique de ce fichier de configuration dans le dossier sites-enabled afin d'activer le site</p>
+<p>On créer un lien symbolique de ce fichier de configuration dans le dossier sites-enabled afin d'activer le site</p>
 
 ```bash
 ln -s /etc/nginx/sites-available/main-config /etc/nginx/sites-enabled/;
 ```
 
-<p>On modifie le fichier de configuration de nginx</p>
+<p>On modifie le fichier de configuration par defaut de nginx</p>
 
 ```bash
 rm -rf /etc/nginx/nginx.conf
@@ -90,7 +91,7 @@ systemctl restart php7.0-fpm
 ```
 <p>PhpMyAdmin est maintenant fonctionnel. </p>
 
-# Configuration de mysql
+## Configuration de mysql
 
 - Utilisateur
 <p>On creer un utilisateur `appli_web` avec le mot de passe `appli_web` et on lui donne tout les droits</p>
