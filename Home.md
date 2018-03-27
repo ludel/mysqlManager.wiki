@@ -2,7 +2,7 @@
 ## Setup de phpMyadmin
 1. Mise a jour du systeme
 
-```shell 
+``` 
 apt update && apt upgrade 
 ```
 
