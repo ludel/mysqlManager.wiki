@@ -48,11 +48,67 @@ chown -R www-data:www-data /var/www;
 chmod -R 755 /var/www;
 ```
 
+- Configuration de nginx
+<p>On récupere les fichiers de configurations</p>
 
+```bash
+cd ~
+git clone https://github.com/ludel/mysqlManager.git
+```
 
+<p>On deplace le fichier le configuration des virtualhosts de nginx et on supprime la configuration par defaut</p>
 
+```bash
+mv ~/mysqlManager/install/main-config /etc/nginx/sites-available
+rm -rf /etc/nginx/sites-enabled/default
+rm -rf /etc/nginx/sites-available/default
+```
 
+<p>On creer un lien symbolique de ce fichier de configuration dans le dossier sites-enabled afin d'activer le site</p>
 
+```bash
+ln -s /etc/nginx/sites-available/main-config /etc/nginx/sites-enabled/;
+```
+
+<p>On modifie le fichier de configuration de nginx</p>
+
+```bash
+rm -rf /etc/nginx/nginx.conf
+mv ~/mysqlManager/install/nginx.conf /etc/nginx/
+```
+
+- Activer le php 
+
+```bash
+rm -rf /etc/php/7.0/fpm/php.ini 
+mv ~/mysqlManager/install/php.ini /etc/php/7.0/fpm/
+```
+
+- On relance tout les services
+
+```bash
+systemctl restart mysql
+systemctl restart nginx
+systemctl restart php7.0-fpm
+```
+<p>PhpMyAdmin est maintenant fonctionnel. </p>
+
+# Configuration de mysql
+
+- Utilisateur
+<p>On creer un utilisateur `appli_web` avec le mot de passe `appli_web` et on lui donne tout les droits</p>
+
+```bash
+mysql -u root -p -e "CREATE USER 'appli_web'@'localhost' IDENTIFIED BY 'appli_web';GRANT ALL PRIVILEGES ON * . * TO 'appli_web'@'localhost';"
+```
+
+- Donnée
+
+<p>On import des données<p>
+
+```bash
+mysql -u appli_web -pappli_web < ~/mysqlManager/install/data.sql;
+```
 
 
 
