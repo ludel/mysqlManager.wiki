@@ -1,6 +1,6 @@
 # Installation de mysql et phpmyadmin
 ## Setup de phpMyadmin
-- Mise a jour du systeme
+1. Mise a jour du systeme
 
 ```bash 
 apt update && apt upgrade 
@@ -9,20 +9,20 @@ apt update && apt upgrade
 ```bash 
 apt autoremove
 ```
-- On installe les dépendances:
+2. On installe les dépendances:
 
 ```bash 
 apt install unzip git nginx php-fpm php-mysql mysql-server
 ```
 
-- Activer et lancer les systemes
+3. Activer et lancer les systemes
 ```bash
 systemctl enable mysql && systemctl start mysql
 systemctl enable nginx && systemctl start nginx 
 systemctl enable php7.0-fpm && systemctl start php7.0-fpm 
 ```
 
-- Réglage de phpMyAdmin
+4. Réglage de phpMyAdmin
 <p>Il faut se rendre dans le dossier `/var/www/html` et supprimer les fichiers déjà présents </p>
 
 ```bash
@@ -46,7 +46,7 @@ chown -R www-data:www-data /var/www;
 chmod -R 755 /var/www;
 ```
 
-- Configuration de nginx
+5. Configuration de nginx
 <p>On récupere les fichiers de configurations</p>
 
 ```bash
@@ -75,14 +75,14 @@ rm -rf /etc/nginx/nginx.conf
 mv ~/mysqlManager/install/nginx.conf /etc/nginx/
 ```
 
-- Activer le php 
+6. Activer le php 
 
 ```bash
 rm -rf /etc/php/7.0/fpm/php.ini 
 mv ~/mysqlManager/install/php.ini /etc/php/7.0/fpm/
 ```
 
-- On relance tout les services
+7. On relance tout les services
 
 ```bash
 systemctl restart mysql
