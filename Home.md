@@ -40,13 +40,13 @@ unzip phpMyAdmin-4.7.9-all-languages.zip
 ```bash
 mv phpMyAdmin-4.7.9-all-languages/* /var/www/html;
 ```
-- Gestion des droits
+5. Gestion des droits
 ```bash
 chown -R www-data:www-data /var/www;
 chmod -R 755 /var/www;
 ```
 
-5. Configuration de nginx
+6. Configuration de nginx
 <p>On récupere les fichiers de configurations</p>
 
 ```bash
@@ -75,14 +75,14 @@ rm -rf /etc/nginx/nginx.conf
 mv ~/mysqlManager/install/nginx.conf /etc/nginx/
 ```
 
-6. Activer le php 
+7. Activer le php 
 
 ```bash
 rm -rf /etc/php/7.0/fpm/php.ini 
 mv ~/mysqlManager/install/php.ini /etc/php/7.0/fpm/
 ```
 
-7. On relance tout les services
+8. On relance tout les services
 
 ```bash
 systemctl restart mysql
