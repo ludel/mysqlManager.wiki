@@ -38,12 +38,12 @@ unzip phpMyAdmin-4.7.9-all-languages.zip
 <p>Puis on déplace les fichiers dans le bon dossier</p>
 
 ```bash
-mv phpMyAdmin-4.7.9-all-languages/* /var/www/html;
+mv phpMyAdmin-4.7.9-all-languages/* /var/www/html
 ```
 5. Gestion des droits
 ```bash
-chown -R www-data:www-data /var/www;
-chmod -R 755 /var/www;
+chown -R www-data:www-data /var/www
+chmod -R 755 /var/www
 ```
 
 6. Configuration de nginx
@@ -65,7 +65,7 @@ rm -rf /etc/nginx/sites-available/default
 <p>On créer un lien symbolique de ce fichier de configuration dans le dossier sites-enabled afin d'activer le site</p>
 
 ```bash
-ln -s /etc/nginx/sites-available/main-config /etc/nginx/sites-enabled/;
+ln -s /etc/nginx/sites-available/main-config /etc/nginx/sites-enabled/
 ```
 
 <p>On modifie le fichier de configuration par defaut de nginx</p>
@@ -105,7 +105,7 @@ mysql -u root -p -e "CREATE USER 'appli_web'@'localhost' IDENTIFIED BY 'appli_we
 <p>On import des données<p>
 
 ```bash
-mysql -u appli_web -pappli_web < ~/mysqlManager/install/data.sql;
+mysql -u appli_web -pappli_web < ~/mysqlManager/install/data.sql
 ```
 
 
